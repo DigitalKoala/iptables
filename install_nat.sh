@@ -69,7 +69,8 @@ if LC_ALL=C ufw status 2>/dev/null | grep -q "Status: active"; then
 else
     echo "ВНИМАНИЕ: UFW выключен или не настроен. Включаю..."
     
-    ufw allow OpenSSH >/dev/null 2>&1 || true
+    # Разрешим мой кастомный порт для ssh:     
+    ufw allow 43333/tcp >/dev/null 2>&1 || true
     
     ufw --force enable >/dev/null 2>&1
     
